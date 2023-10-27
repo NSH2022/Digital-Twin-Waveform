@@ -15,10 +15,10 @@ The graph model can estimate lane-wise exit traffic flow for *multiple* intersec
 
 # Exit-Digital-Twin
 architecture overview
-![alt text](images/Graph-paper[1].jpg)
+![alt text](images/Exit-digitalTwin.png)
 # Inflow-Digital-Twin
 architecture overview
-![alt text](images/Graph-paper[1]-INF.jpg)
+![alt text](images/Inflow-digitalTwin.png)
 
 you can run the Exit-Digital-Twin experiments with default settings using
 ``python run.py`` otherwise specifies your choice and run:
