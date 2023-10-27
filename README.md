@@ -23,18 +23,18 @@ architecture overview
 you can run the Exit-Digital-Twin experiments with default settings using
 ``python run.py`` otherwise specifies your choice and run:
 
-``python GAT_Digital_Twin.py --NET a --EXP b --DS c``
+``python run.py --NET a --EXP b --DS c``
 
-*NET* string value (a) is the name of the model shown as ["GATConv","SAGEConve","GCNConv"].
+*NET* string value (a) is the architecture of the model shown as ["GATConv","SAGEConve","GCNConv"].
 *EXP* string value (b) is the name of the experiment shown as ["EXIT","INFLOW"].
-*DS* string value (c) is the name of the dataset shown as ["REAL","RAND"].
+*DS* string value (c) is the choice of the dataset shown as ["REAL","RAND"].
 
 The results of the experiments including plots, error values and trained models will be saved in ``results`` directory.
 
 
 ## Dataset
 -----
-Total number of 100 graph data samples from each Real-TMC and Random-TMC datasets are avaiable for Exit and Inflow waveforms estimation in ``data/row_data`` directory.
+Total number of 100 graph data samples from each Real-TMC and Random-TMC datasets are avaiable for Exit and Inflow waveforms estimation in ``data`` directory.
 
 
 ## Requirements
