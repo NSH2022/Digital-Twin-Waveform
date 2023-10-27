@@ -1,0 +1,14 @@
+valid_root_mean_squred_error_5s,0.5738427639007568
+train_loss_epoch,0.31137531995773315
+valid_root_mean_squred_error_15s,1.449966549873352
+valid_mean_absolute_error_15s,0.6310805082321167
+valid_mean_absolute_error_5s,0.22226020693778992
+train_loss_step,0.3249094486236572
+valid_mean_squared_error_5s,0.3292955458164215
+train_loss,0.31137531995773315
+valid_loss_epoch,0.3292955458164215
+valid_loss,0.3292955458164215
+valid_root_mean_squred_error_10s,1.0369648933410645
+valid_mean_absolute_error_10s,0.43269142508506775
+valid_mean_absolute_error_20s,0.8275429606437683
+valid_root_mean_squred_error_20s,1.846765160560608
