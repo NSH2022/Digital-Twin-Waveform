@@ -104,9 +104,9 @@ def Plot_intersection_connectivity():
     logging.info("Topology plot is done")
 
 def plot_segment_connectivity():
-    SEG_EDGE_NAME = load("helperfiles/SEG_EDGE_NAME")
-    list_1= SEG_EDGE_NAME['LG25']['OUTPUT']
-    list_2=SEG_EDGE_NAME['LG25']['INPUT']
+    SEG_LANE_NAME = load("helperfiles/SEG_LANE_NAME")
+    list_1= SEG_LANE_NAME['LG25']['OUTPUT']
+    list_2=SEG_LANE_NAME['LG25']['INPUT']
     edge_name = []
     for i in range(len(list_1)):
         for j in range(len(list_2)):
@@ -175,9 +175,9 @@ def plot_outflow_waveforms_intersection(model, val_dataloader, aggr=3):
 
 def plot_outflow_waveforms_segment(model, val_dataloader, aggr=3):
         LANE_MAPPING = load('helperfiles/LANE_MAPPING')
-        SEG_EDGE_NAME = load("helperfiles/SEG_EDGE_NAME")
-        list_1= SEG_EDGE_NAME['LG25']['OUTPUT']
-        list_2=SEG_EDGE_NAME['LG25']['INPUT']
+        SEG_LANE_NAME = load("helperfiles/SEG_LANE_NAME")
+        list_1= SEG_LANE_NAME['LG25']['OUTPUT']
+        list_2=SEG_LANE_NAME['LG25']['INPUT']
         edge_name = []
         for i in range(len(list_1)):
             for j in range(len(list_2)):
