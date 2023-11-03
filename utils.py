@@ -24,6 +24,9 @@ def load(fileName):
     with open(fileName + '.pkl', 'rb') as f:
         return pickle.load(f)
 
+def save(file, name):
+    with open(name + '.pkl', 'wb') as f:
+        pickle.dump(file, f, pickle.HIGHEST_PROTOCOL)
     
 def train_val_dataset(dataset, val_split=0.20):
     train_idx, val_idx = train_test_split(list(range(len(dataset))), test_size=val_split)
@@ -71,10 +74,8 @@ def create_supragraph_edgelist(edge_idx_dic):
 
 
     pillar_edge_idx = torch.stack((torch.tensor(pillar_edgelist_1), torch.tensor(pillar_edgelist_2)))
-
-    for dir_ in edge_idx_dic.keys():
-        in_layer_edge_idx = torch.cat((edge_idx_dic["LG25"], edge_idx_dic["LG16"]+9, edge_idx_dic["LG38"]+(2*9), edge_idx_dic["LG47"]+(3*9)), 1)
-        supra_edge_idx = torch.cat((pillar_edge_idx, in_layer_edge_idx), dim=1)
+    in_layer_edge_idx = torch.cat((edge_idx_dic["LG25"], edge_idx_dic["LG16"]+9, edge_idx_dic["LG38"]+(2*9), edge_idx_dic["LG47"]+(3*9)), 1)
+    supra_edge_idx = torch.cat((pillar_edge_idx, in_layer_edge_idx), dim=1)
     return supra_edge_idx
 
 def window_aggregate(batch, width):
@@ -176,16 +177,19 @@ def plot_outflow_waveforms_intersection(model, val_dataloader, aggr=3):
 def plot_outflow_waveforms_segment(model, val_dataloader, aggr=3):
         LANE_MAPPING = load('helperfiles/LANE_MAPPING')
         SEG_LANE_NAME = load("helperfiles/SEG_LANE_NAME")
-        list_1= SEG_LANE_NAME['LG25']['OUTPUT']
-        list_2=SEG_LANE_NAME['LG25']['INPUT']
-        edge_name = []
-        for i in range(len(list_1)):
-            for j in range(len(list_2)):
-                edge_name.append((list_1[i], list_2[j]))
-        
         sample_val = next(iter(val_dataloader))
-        outflow_lanes = list(sorted(set([d for s,d in edge_name])))
-        ISC_list = ["J2", "J3", "J4", "J5","J6","J7","J8","J9"]
+        NODE_NAME=[]
+        for dir_ in DIR:
+                INP_dets = LANE_NAME[dir_]['INPUT']
+                OUT_dets = LANE_NAME[dir_]['OUTPUT']
+                NODE_NAME+=OUT_dets+INP_dets
+        outflow_lanes_idx=[]
+        for i in range(len(NODE_NAME)):
+            if "INFLOW" in NODE_NAME[i]:
+                outflow_lanes_idx.append(i)
+        
+        outflow_lanes = SEG_LANE_NAME['LG25']['OUTPUT']
+        ISC_list = ["J1", "J2", "J3", "J4", "J5","J6","J7","J8","J9"]
         ISC_index = {ISC:[] for ISC in ISC_list}
         for ISC in ISC_index:
             for i in range(len(sample_val)):
@@ -198,27 +202,28 @@ def plot_outflow_waveforms_segment(model, val_dataloader, aggr=3):
         for ISC in ISC_list_2:
             y_act_ISC = y_act[ISC_index[ISC]]
             y_pred_ISC = y_pred[ISC_index[ISC]]
-            dummy_outs = [k for (k,v) in LANE_MAPPING[ISC].items() if v=='' and 'OUT' in k]
+            dummy_outs = [k for (k,v) in LANE_MAPPING[ISC].items() if v=='' and 'INFLOW' in k]
             plt.rcParams.update({'font.size': 18})
             f, axarr = plt.subplots(4,3,figsize = (40,35))
             plt.subplots_adjust(top = 0.99, bottom=0.01, hspace=0.3, wspace=0.4)
             ax = []
             for row in range(4):
                 ax+=list(zip(np.repeat(row, 3), range(3)))
-            for i in range(len(outflow_lanes)):
-                y_act_lane = y_act_ISC[:,i,:]
-                y_pred_lane = y_pred_ISC[:,i,:]
+            for i in range(len(outflow_lanes_idx)):
+                y_act_lane = y_act_ISC[:,outflow_lanes_idx[i],:]
+                y_pred_lane = y_pred_ISC[:,outflow_lanes_idx[i],:]
                 y_act_agg = [window_aggregate(y_act_lane[n,:], aggr) for n in range(len(y_act_lane))]
                 y_pred_agg = [window_aggregate(y_pred_lane[n,:], aggr) for n in range(len(y_pred_lane))]   
                 row = ax[i][0]
                 col = ax[i][1]
-                f.suptitle(f"Timeseries Waveform Modeling -- Intersection: {ISC} -- {set(dummy_outs)} lanes are dummy ", fontsize = 30, x=0.3, y=1.1)
+                my_suptitle = f.suptitle(f"Timeseries Waveform Modeling -- Intersection: {ISC} -- {set(dummy_outs)} are ouput dummy ", fontsize = 30, x=0.3, y=1.1)
                 axarr[row,col].plot(y_pred_agg[0], 'r',label = 'predicted')
                 axarr[row,col].plot(y_act_agg[0], 'g', label = 'actual')
                 axarr[row,col].set_ylabel(f"Loop detector waveform")
                 axarr[row,col].set_xlabel(f"Aggregated time bucket (×{aggr*5} seconds)")
-                axarr[row,col].title.set_text(f"Lane: {outflow_lanes[i]}")
-            plt.savefig(f"results/waveforms_INFLOW_{ISC}.jpg")
+                axarr[row,col].title.set_text(f"Lane: {NODE_NAME[outflow_lanes_idx[i]]}")
+            plt.savefig(f"results/waveforms_INFLOW_{ISC}.jpg",bbox_inches='tight',bbox_extra_artists=[my_suptitle])
             logging.info(f"Waveforms for intersection {ISC} are ploted")
+            
 
             
