@@ -179,16 +179,16 @@ def plot_outflow_waveforms_segment(model, val_dataloader, aggr=3):
         SEG_LANE_NAME = load("helperfiles/SEG_LANE_NAME")
         sample_val = next(iter(val_dataloader))
         NODE_NAME=[]
+        DIR = SEG_LANE_NAME.keys()
         for dir_ in DIR:
-                INP_dets = LANE_NAME[dir_]['INPUT']
-                OUT_dets = LANE_NAME[dir_]['OUTPUT']
+                INP_dets = SEG_LANE_NAME[dir_]['INPUT']
+                OUT_dets = SEG_LANE_NAME[dir_]['OUTPUT']
                 NODE_NAME+=OUT_dets+INP_dets
         outflow_lanes_idx=[]
         for i in range(len(NODE_NAME)):
             if "INFLOW" in NODE_NAME[i]:
                 outflow_lanes_idx.append(i)
         
-        outflow_lanes = SEG_LANE_NAME['LG25']['OUTPUT']
         ISC_list = ["J1", "J2", "J3", "J4", "J5","J6","J7","J8","J9"]
         ISC_index = {ISC:[] for ISC in ISC_list}
         for ISC in ISC_index:
