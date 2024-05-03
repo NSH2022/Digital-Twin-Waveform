@@ -14,10 +14,10 @@ The graph model can estimate lane-wise exit traffic flow for *multiple* intersec
 -----
 
 # Exit-Digital-Twin
-architecture overview
+Architecture overview
 ![alt text](images/Exit-digitalTwin.png)
 # Inflow-Digital-Twin
-architecture overview
+Architecture overview
 ![alt text](images/Inflow-digitalTwin.png)
 
 you can run the Exit-Digital-Twin experiments with default settings using
@@ -69,6 +69,10 @@ Total number of 100 graph data samples from each Real-TMC and Random-TMC dataset
 -----
 If you find our work useful in your research, please cite the following paper:
 ```
-@article{
+@article{yousefzadeh2024graph,
+  title={Graph Attention Network for Lane-Wise and Topology-Invariant Intersection Traffic Simulation},
+  author={Yousefzadeh, Nooshin and Sengupta, Rahul and Karnati, Yashaswi and Rangarajan, Anand and Ranka, Sanjay},
+  journal={arXiv preprint arXiv:2404.07446},
+  year={2024}
 }
 ```
