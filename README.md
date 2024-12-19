@@ -38,24 +38,13 @@ Total number of 100 graph data samples from each Real-TMC and Random-TMC dataset
 ## Requirements
 -----
 * mlflow==2.7.1
-* aiohttp==3.8.5
-* brotli==1.1.0
-* cffi==1.15.1
-* click==8.1.7
-* cloudpickle==2.2.1
-* configparser==5.3.0
-* gunicorn==21.2.0
-* importlib-metadata==6.8.0
+* glob2
 * jsonpickle==3.0.2
 * lightning==2.0.9
 * lxml==4.9.3
 * matplotlib==3.8.0
 * numpy==1.24.1
-* orjson==3.9.7
-* packaging==23.0
 * pandas==2.1.1
-* pyyaml==6.0.1
-* requests==2.28.1
 * scikit-learn==1.3.0
 * scipy==1.11.3
 * torch-geometric==2.3.1
