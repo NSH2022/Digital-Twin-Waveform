@@ -1,5 +1,5 @@
 # Digital-Twin
-A repository for implementation of *Graph Attention Network for Lane-wise and Topology-invariant Intersection Traffic Simulation* paper.
+A repository for implementation of *"Graph Attention Network for Lane-wise and Topology-invariant Intersection Traffic Simulation"* paper.
 
 In this work, we introduce a digital twin to intersection traffic flow based on Graph Neural Networks and Attention Mechanisms. These models are able provides a fast but optimized and accurate alternative to existing miscroscopic simulators with a few additional advantages. 
 
