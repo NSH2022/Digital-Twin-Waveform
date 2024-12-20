@@ -8,7 +8,7 @@ The graph model can estimate lane-wise exit traffic flow for *multiple* intersec
 
 ## Citations
 -----
-If you use LAVA in your research, please cite our preliminary work published in [arXiv]([https://arxiv.org/abs/2404.07446).
+If you use LAVA in your research, please cite our preliminary work published in [arXiv](https://arxiv.org/abs/2404.07446).
 Code release DOI: [![DOI](-----)](https://codeocean.com/capsule/7952968)
 
 
