@@ -54,7 +54,10 @@ Total number of 100 graph data samples from each Real-TMC and Random-TMC dataset
 
 ## Citations
 -----
-If you find our work useful in your research, please cite the following paper:
+## Citation
+If you use LAVA in your research, please cite our preliminary work published in [arXiv]([https://arxiv.org/abs/2404.07446).
+Code release DOI: [![DOI](-----)](https://codeocean.com/capsule/7952968)
+
 ```
 @article{yousefzadeh2024graph,
   title={Graph Attention Network for Lane-Wise and Topology-Invariant Intersection Traffic Simulation},
