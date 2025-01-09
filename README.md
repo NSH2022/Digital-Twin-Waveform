@@ -9,7 +9,7 @@ These digital twins are fully GPU-parallelized and can estimate lane-wise, fine-
 ## Citations
 -----
 If you use Traffic Waveform Digital Twin in your research, please cite our preliminary work published in [arXiv](https://arxiv.org/abs/2404.07446).
-Code release DOI: [![DOI](https://img.shields.io/badge/DOI-10.24433%2FCO.7952968.v1-blue)](https://codeocean.com/capsule/7952968)
+Code release DOI: [![DOI](https://img.shields.io/badge/DOI-10.24433%2FCO.7952968.v1-blue)](https://codeocean.com/capsule/5001223)
 
 
 ## Experiments
